@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutorial Video Access</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- EmailJS — sends real emails without a backend -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<style>
+/* ─── RESET ─────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+/* ─── BASE ──────────────────────────── */
+:root {
+  --bg: #F5F4F1;
+  --white: #FFFFFF;
+  --navy: #151E2D;
+  --navy2: #1E2D45;
+  --green: #1A6E42;
+  --green-bg: #EBF5EF;
+  --gold: #B07D2E;
+  --gold-bg: #FBF4E8;
+  --border: #E8E6E1;
+  --text: #1C1C1C;
+  --muted: #6E6E6E;
+  --light: #ABABAB;
+  --red: #C0392B;
+  --radius: 16px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.14);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── HEADER ────────────────────────── */
+header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 18px 24px;
+  text-align: center;
+}
+.brand {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+}
+.brand span { color: var(--gold); }
+.header-sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ─── PAGE BODY ─────────────────────── */
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+.page-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+.page-sub {
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+/* ─── PRODUCT GRID ──────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.18s, box-shadow 0.18s;
+  cursor: default;
+}
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-top {
+  background: var(--navy);
+  padding: 24px 22px 20px;
+  position: relative;
+}
+.card-icon {
+  width: 44px; height: 44px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 14px;
+  font-size: 22px;
+}
+.card-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+.card-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.6;
+}
+
+.card-body { padding: 20px 22px; }
+
+.card-includes {
+  list-style: none;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.card-includes li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #3A3A3A;
+}
+.card-includes li::before {
+  content: '';
+  flex-shrink: 0;
+  width: 16px; height: 16px;
+  background: var(--green-bg);
+  border-radius: 50%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 5l2.5 2.5L8 3' stroke='%231A6E42' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+  background-size: 10px;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.card-price {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.03em;
+}
+.card-price sup {
+  font-size: 15px;
+  font-weight: 700;
+  vertical-align: super;
+}
+.card-price small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+.buy-btn {
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.12s;
+}
+.buy-btn:hover {
+  background: var(--navy2);
+  transform: scale(1.03);
+}
+
+/* ─── MODAL OVERLAY ─────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,15,25,0.55);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ─── MODAL ─────────────────────────── */
+.modal {
+  background: var(--white);
+  border-radius: 24px 24px 0 0;
+  width: 100%;
+  max-width: 720px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 32px 28px 40px;
+  transform: translateY(40px);
+  transition: transform 0.3s cubic-bezier(0.32,0.72,0,1);
+  position: relative;
+}
+.overlay.open .modal {
+  transform: translateY(0);
+}
+
+/* desktop: center as a dialog */
+@media (min-width: 600px) {
+  .overlay { align-items: center; }
+  .modal {
+    border-radius: 24px;
+    max-height: 88vh;
+    transform: scale(0.96) translateY(10px);
+  }
+  .overlay.open .modal { transform: scale(1) translateY(0); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 18px; right: 20px;
+  width: 32px; height: 32px;
+  background: var(--bg);
+  border: none; border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted);
+  font-size: 18px;
+  transition: background 0.15s;
+}
+.modal-close:hover { background: var(--border); }
+
+/* Modal product summary pill */
+.modal-product-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--navy);
+  color: #fff;
+  padding: 7px 14px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.modal-product-pill .pill-price {
+  background: rgba(255,255,255,0.15);
+  padding: 2px 8px;
+  border-radius: 100px;
+  font-size: 12px;
+}
+
+.modal-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+.modal-sub {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+/* 2-column layout inside modal */
+.modal-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+@media (max-width: 580px) {
+  .modal-cols { grid-template-columns: 1fr; }
+}
+
+/* ─── FORM ──────────────────────────── */
+.form-group { margin-bottom: 16px; }
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+label .opt {
+  font-weight: 400;
+  color: var(--light);
+  font-size: 12px;
+}
+input[type=text], input[type=email], input[type=tel] {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--white);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+input:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(21,30,45,0.08);
+}
+input.error { border-color: var(--red); }
+
+/* File upload */
+.file-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 20px 14px;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+  background: var(--bg);
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.file-label:hover { border-color: var(--navy); background: #EFEEEB; }
+.file-label.has-file { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+input[type=file] { display: none; }
+.file-name {
+  font-size: 12px;
+  color: var(--green);
+  font-weight: 600;
+  text-align: center;
+  margin-top: 6px;
+  display: none;
+}
+.file-name.show { display: block; }
+
+/* QR side */
+.qr-side { text-align: center; }
+.qr-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+.qr-box {
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+/* QR placeholder SVG pattern */
+.qr-svg-placeholder {
+  width: 160px; height: 160px;
+  display: flex; align-items: center; justify-content: center;
+  background: #fafafa;
+  border-radius: 8px;
+  flex-direction: column;
+  gap: 8px;
+  color: #ccc;
+  font-size: 11px;
+}
+
+.upi-row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.upi-chip {
+  font-size: 11px;
+  font-weight: 600;
+  background: #F0F0EE;
+  color: #5A5A5A;
+  padding: 3px 9px;
+  border-radius: 100px;
+}
+
+.qr-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+/* Submit button */
+.submit-btn {
+  width: 100%;
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  padding: 15px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.15s, transform 0.12s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.submit-btn:hover:not(:disabled) { background: var(--navy2); transform: translateY(-1px); }
+.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.form-note {
+  font-size: 11px;
+  color: var(--light);
+  text-align: center;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+/* ─── SUCCESS SCREEN ────────────────── */
+.success-screen {
+  display: none;
+  text-align: center;
+  padding: 20px 0 10px;
+}
+.success-screen.show { display: block; }
+.form-area.hide { display: none; }
+
+.success-icon {
+  width: 72px; height: 72px;
+  background: var(--green-bg);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 32px;
+}
+.success-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+.success-body {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 340px;
+  margin: 0 auto 24px;
+  line-height: 1.7;
+}
+.success-email-box {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: inline-block;
+  font-size: 14px;
+  color: var(--navy);
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+.close-success-btn {
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  padding: 13px 32px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ─── FOOTER ────────────────────────── */
+footer {
+  text-align: center;
+  padding: 28px 20px;
+  font-size: 12px;
+  color: var(--light);
+  border-top: 1px solid var(--border);
+  line-height: 1.8;
+}
+
+/* ─── SPINNER ───────────────────────── */
+.spinner {
+  width: 18px; height: 18px;
+  border: 2.5px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  display: none;
+}
+.spinner.show { display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="brand">Tutorial<span>.</span>Access</div>
+  <div class="header-sub">Official product tutorial videos</div>
+</header>
+
+<!-- ── MAIN ── -->
+<div class="page">
+  <h1 class="page-title">Choose Your Tutorial Pack</h1>
+  <p class="page-sub">One-time payment. Video access delivered to your email.</p>
+
+  <div class="grid" id="productGrid">
+    <!-- Cards injected by JS -->
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  &copy; 2026 All Rights Reserved. &nbsp;|&nbsp;
+  <!-- ✏️ Replace with your email -->
+  <a href="mailto:your@email.com" style="color:inherit;">your@email.com</a><br>
+  Access provided to verified customers only. Videos are for personal use only.
+</footer>
+
+<!-- ── MODAL ── -->
+<div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <!-- Product pill -->
+    <div class="modal-product-pill" id="modalPill">
+      <span id="pillIcon"></span>
+      <span id="pillName"></span>
+      <span class="pill-price" id="pillPrice"></span>
+    </div>
+
+    <h2 class="modal-title">Complete Your Purchase</h2>
+    <p class="modal-sub">Fill your details, scan the QR, attach payment screenshot.</p>
+
+    <!-- FORM AREA -->
+    <div class="form-area" id="formArea">
+      <div class="modal-cols">
+
+        <!-- LEFT: FORM -->
+        <div>
+          <div class="form-group">
+            <label for="fname">Your Name</label>
+            <input type="text" id="fname" placeholder="e.g. Rahul Sharma" autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="femail">Email Address</label>
+            <input type="email" id="femail" placeholder="you@email.com" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label for="fphone">Phone Number <span class="opt">(optional)</span></label>
+            <input type="tel" id="fphone" placeholder="+91 XXXXX XXXXX" autocomplete="tel">
+          </div>
+          <div class="form-group">
+            <label>Payment Screenshot</label>
+            <label class="file-label" id="fileLabel" for="ffile">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 16V8m0 0l-3 3m3-3l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+              Attach screenshot after paying
+            </label>
+            <input type="file" id="ffile" accept="image/*,.pdf" onchange="handleFile(this)">
+            <div class="file-name" id="fileName"></div>
+          </div>
+
+          <button class="submit-btn" id="submitBtn" onclick="submitForm()">
+            <span id="submitText">Submit &amp; Confirm Payment</span>
+            <div class="spinner" id="spinner"></div>
+          </button>
+          <p class="form-note">You'll receive a confirmation email. Access sent after verification.</p>
+          <p class="form-note" id="errorMsg" style="color:var(--red);display:none;"></p>
+        </div>
+
+        <!-- RIGHT: QR -->
+        <div class="qr-side">
+          <div class="qr-title">Scan to Pay</div>
+          <div class="qr-box">
+            <!--
+              ✏️ QR image (served from your own project folder)
+            -->
+            <div class="qr-svg-placeholder" style="padding: 0;">
+              <img
+                src="images\qr.jpeg"
+                width="160"
+                height="160"
+                alt="Payment QR"
+                style="border-radius:8px;display:block;object-fit:contain;background:#fff;"
+              >
+            </div>
+          </div>
+          <div class="upi-row">
+            <span class="upi-chip">GPay</span>
+            <span class="upi-chip">PhonePe</span>
+            <span class="upi-chip">Paytm</span>
+            <span class="upi-chip">UPI</span>
+          </div>
+          <p class="qr-note">
+            Pay <strong id="qrAmount"></strong> &rarr; take a screenshot &rarr; attach it in the form.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SUCCESS SCREEN -->
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">✓</div>
+      <h3 class="success-title">Payment Submitted!</h3>
+      <p class="success-body">
+        We received your payment screenshot. Your access will be sent after verification — usually within a few hours.
+      </p>
+      <div class="success-email-box">
+        📧 Check your inbox at <span id="successEmail"></span>
+      </div>
+      <br>
+      <button class="close-success-btn" onclick="closeModal()">Done</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ─────────────────────────────────────────────────────────────
+     ✏️  CONFIGURATION — edit only this section
+───────────────────────────────────────────────────────────────── -->
+<script>
+/* ── 1. YOUR PRODUCTS ── */
+const PRODUCTS = [
+  {
+    id: "p1",
+    icon: "📦",
+    name: "Astrologer Baba All Parts",
+    desc: "Nashik Astrologer Baba All Parts Available Here",
+    price: 299,
+    includes: ["All Parts of Astrologer Baba"]
+  },
+  {
+    id: "p2",
+    icon: "🎓",
+    name: "Premium Instagram Videos",
+    desc: "Most Viral Instagram Videos Available Here",
+    price: 499,
+    includes: ["Most Trending Instagram Videos", "Most Viral Instagram Videos", "Handpicked Videos"]
+  }
+];
+
+/* ── 2. GOOGLE SHEETS CONFIG ──
+   You already have GOOGLE_SHEET_ID and API_KEY in .env.
+   For this plain HTML file, paste those values here (this runs in the browser).
+   SHEET_NAME must match the tab that has columns:
+   Name | Email | Phone | Pack Type | Date
+*/
+const GOOGLE_SHEET_ID  = "YOUR_GOOGLE_SHEET_ID";
+const GOOGLE_API_KEY   = "YOUR_GOOGLE_API_KEY";
+const GOOGLE_SHEET_NAME = "Sheet1"; // change if your tab is named differently
+
+/* ── 2. EMAILJS CONFIG ──
+   Sign up free at https://emailjs.com
+   Create a service + template, paste IDs below.
+   Template variables you can use: {{to_email}}, {{customer_name}},
+   {{product_name}}, {{amount}}, {{phone}}
+*/
+const EMAILJS_PUBLIC_KEY  = "YOUR_PUBLIC_KEY";   // from EmailJS → Account
+const EMAILJS_SERVICE_ID  = "YOUR_SERVICE_ID";   // from EmailJS → Email Services
+const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";  // from EmailJS → Email Templates
+
+/* ── 3. YOUR TELEGRAM LINK (fallback if EmailJS not set up) ──
+   Example: https://t.me/your_group_or_channel
+*/
+const TELEGRAM_LINK = "https://t.me/your_group_or_channel";
+</script>
+
+<!-- ── LOGIC ── -->
+<script>
+// Init EmailJS
+emailjs.init(EMAILJS_PUBLIC_KEY);
+
+// ── Build product grid ──────────────────────────────────
+const grid = document.getElementById("productGrid");
+
+PRODUCTS.forEach(p => {
+  const card = document.createElement("div");
+  card.className = "product-card";
+  card.innerHTML = `
+    <div class="card-top">
+      <div class="card-icon">${p.icon}</div>
+      <div class="card-name">${p.name}</div>
+      <div class="card-desc">${p.desc}</div>
+    </div>
+    <div class="card-body">
+      <ul class="card-includes">
+        ${p.includes.map(i => `<li>${i}</li>`).join("")}
+      </ul>
+      <div class="card-footer">
+        <div class="card-price">
+          <sup>₹</sup>${p.price}
+          <small> one-time</small>
+        </div>
+        <button class="buy-btn" onclick="openModal('${p.id}')">Buy Access →</button>
+      </div>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+
+// ── Modal state ─────────────────────────────────────────
+let currentProduct = null;
+let selectedFile = null;
+
+function openModal(productId) {
+  currentProduct = PRODUCTS.find(p => p.id === productId);
+  if (!currentProduct) return;
+
+  // Populate pill
+  document.getElementById("pillIcon").textContent = currentProduct.icon;
+  document.getElementById("pillName").textContent = currentProduct.name;
+  document.getElementById("pillPrice").textContent = "₹" + currentProduct.price;
+  document.getElementById("qrAmount").textContent = "₹" + currentProduct.price;
+
+  // Reset form
+  resetForm();
+
+  document.getElementById("overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+  document.getElementById("overlay").classList.remove("open");
+  document.body.style.overflow = "";
+  setTimeout(resetForm, 300);
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById("overlay")) closeModal();
+}
+
+function resetForm() {
+  ["fname","femail","fphone","ffile"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.value = ""; el.classList.remove("error"); }
+  });
+  selectedFile = null;
+  document.getElementById("fileLabel").className = "file-label";
+  document.getElementById("fileLabel").innerHTML = `
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 16V8m0 0l-3 3m3-3l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+    Attach screenshot after paying`;
+  document.getElementById("fileName").className = "file-name";
+  document.getElementById("fileName").textContent = "";
+  document.getElementById("errorMsg").style.display = "none";
+  document.getElementById("formArea").classList.remove("hide");
+  document.getElementById("successScreen").classList.remove("show");
+  document.getElementById("submitText").textContent = "Submit & Confirm Payment";
+  document.getElementById("spinner").classList.remove("show");
+  document.getElementById("submitBtn").disabled = false;
+}
+
+function handleFile(input) {
+  const file = input.files[0];
+  if (!file) return;
+  selectedFile = file;
+  const label = document.getElementById("fileLabel");
+  label.classList.add("has-file");
+  label.innerHTML = `✓ ${file.name.length > 28 ? file.name.slice(0,25)+"..." : file.name}`;
+  document.getElementById("fileName").textContent = "";
+}
+
+// ── Validation ──────────────────────────────────────────
+function showError(msg) {
+  const el = document.getElementById("errorMsg");
+  el.textContent = msg;
+  el.style.display = "block";
+}
+
+// ── Google Sheets append ─────────────────────────────────
+async function appendToSheet({ name, email, phone, packType }) {
+  // If these are not configured, skip silently
+  if (!GOOGLE_SHEET_ID || !GOOGLE_API_KEY || !GOOGLE_SHEET_NAME) return;
+
+  const endpoint = `https://sheets.googleapis.com/v4/spreadsheets/${GOOGLE_SHEET_ID}/values/${encodeURIComponent(GOOGLE_SHEET_NAME)}!A:E:append?valueInputOption=USER_ENTERED&key=${GOOGLE_API_KEY}`;
+
+  const now = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
+
+  const body = {
+    majorDimension: "ROWS",
+    values: [[name, email, phone, packType, now]]
+  };
+
+  const res = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+
+  if (!res.ok) {
+    console.error("Failed to append to Google Sheet", await res.text());
+    throw new Error("Sheet append failed");
+  }
+}
+
+function validateForm() {
+  let ok = true;
+  const name  = document.getElementById("fname").value.trim();
+  const email = document.getElementById("femail").value.trim();
+
+  if (!name) {
+    document.getElementById("fname").classList.add("error");
+    ok = false;
+  }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    document.getElementById("femail").classList.add("error");
+    ok = false;
+  }
+  if (!selectedFile) {
+    document.getElementById("fileLabel").style.borderColor = "var(--red)";
+    ok = false;
+  }
+  if (!ok) showError("Please fill all required fields and attach your payment screenshot.");
+  return ok;
+}
+
+// ── Submit ───────────────────────────────────────────────
+async function submitForm() {
+  document.getElementById("errorMsg").style.display = "none";
+  ["fname","femail","fphone"].forEach(id => document.getElementById(id).classList.remove("error"));
+  document.getElementById("fileLabel").style.borderColor = "";
+
+  if (!validateForm()) return;
+
+  const name  = document.getElementById("fname").value.trim();
+  const email = document.getElementById("femail").value.trim();
+  const phone = document.getElementById("fphone").value.trim() || "Not provided";
+
+  // Loading state
+  document.getElementById("submitBtn").disabled = true;
+  document.getElementById("submitText").textContent = "Sending…";
+  document.getElementById("spinner").classList.add("show");
+
+  // Convert file to base64 for EmailJS attachment
+  const fileBase64 = await toBase64(selectedFile);
+
+  try {
+    // Store in Google Sheet (Name, Email, Phone, Pack Type, Date)
+    try {
+      await appendToSheet({
+        name,
+        email,
+        phone,
+        packType: currentProduct ? currentProduct.name : "Unknown"
+      });
+    } catch (sheetErr) {
+      // Log but don't block the flow for the user
+      console.error(sheetErr);
+    }
+
+    // EmailJS — send confirmation to customer
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+      to_email:     email,
+      customer_name: name,
+      product_name: currentProduct.name,
+      amount:       "₹" + currentProduct.price,
+      phone:        phone,
+      // attachment works if your EmailJS template supports it
+      // screenshot_file: fileBase64
+    });
+
+    showSuccess(email);
+  } catch (err) {
+    // EmailJS not configured — fallback to Telegram
+    fallbackTelegram(name, email, phone);
+    showSuccess(email);
+  }
+}
+
+function showSuccess(email) {
+  document.getElementById("successEmail").textContent = email;
+  document.getElementById("formArea").classList.add("hide");
+  document.getElementById("successScreen").classList.add("show");
+  // Scroll modal to top
+  document.getElementById("modal").scrollTop = 0;
+}
+
+function fallbackTelegram(name, email, phone) {
+  if (!TELEGRAM_LINK) return;
+  // Optional: append simple tracking parameters (no personal data)
+  const url = TELEGRAM_LINK.includes("?")
+    ? `${TELEGRAM_LINK}&source=tutorial_access`
+    : `${TELEGRAM_LINK}?source=tutorial_access`;
+  window.open(url, "_blank");
+}
+
+function toBase64(file) {
+  return new Promise((res, rej) => {
+    const reader = new FileReader();
+    reader.onload = () => res(reader.result.split(",")[1]);
+    reader.onerror = rej;
+    reader.readAsDataURL(file);
+  });
+}
+
+// Keyboard: ESC closes modal
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeModal();
+});
+</script>
+
+</body>
+</html>
