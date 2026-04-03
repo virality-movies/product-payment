@@ -610,7 +610,7 @@ footer {
             -->
             <div class="qr-svg-placeholder" style="padding: 0;">
               <img
-                src="https://github.com/virality-movies/product-payment/blob/main/images/qr.jpeg"
+                src="images\qr.jpeg"
                 width="160"
                 height="160"
                 alt="Payment QR"
@@ -673,21 +673,15 @@ const PRODUCTS = [
   }
 ];
 
-/* ── 2. GOOGLE SHEETS CONFIG ──
-   You already have GOOGLE_SHEET_ID and API_KEY in .env.
-   For this plain HTML file, paste those values here (this runs in the browser).
-   SHEET_NAME must match the tab that has columns:
-   Name | Email | Phone | Pack Type | Date
+/* ── 2. GOOGLE SHEETS (Apps Script web app) ──
+   Deploy → Web app → copy the URL ending in /exec
+   Script must use doPost and appendRow: Name, Email, Phone, Pack Type, Date
 */
-const GOOGLE_SHEET_ID  = "1Lz8wLc9xpg1KLlFMSks-HLvNKtjc3i5vZwajFqDexU0";
-const GOOGLE_API_KEY   = "AIzaSyBh4akMmyrP_ne90ZKsyyAeqnCbQEOFl9o";
-const GOOGLE_SHEET_NAME = "Sheet1"; // change if your tab is named differently
+const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzeJS45hmgFTXqTji-rFyIK5a9BD2fXkDbndT_mwSzB8VoD5w10qVkYdjrxNqoLlAvG/exec";
 
 /* ── 2. EMAILJS CONFIG ──
-   Sign up free at https://emailjs.com
-   Create a service + template, paste IDs below.
-   Template variables you can use: {{to_email}}, {{customer_name}},
-   {{product_name}}, {{amount}}, {{phone}}
+   Template "To" field must use the same name you pass below (e.g. {{email}} or {{to_email}}).
+   422 errors usually mean the template To field doesn’t match, or a required variable is missing.
 */
 const EMAILJS_PUBLIC_KEY  = "Iu-0BQgdKx0AO6-ZF";   // from EmailJS → Account
 const EMAILJS_SERVICE_ID  = "service_e39v49f";   // from EmailJS → Email Services
@@ -696,7 +690,7 @@ const EMAILJS_TEMPLATE_ID = "template_lurl6ds";  // from EmailJS → Email Templ
 /* ── 3. YOUR TELEGRAM LINK (fallback if EmailJS not set up) ──
    Example: https://t.me/your_group_or_channel
 */
-const TELEGRAM_LINK = "https://t.me/+wwokjsgEo6czYjY9";
+const TELEGRAM_LINK = "https://t.me/your_group_or_channel";
 </script>
 
 <!-- ── LOGIC ── -->
@@ -800,30 +794,22 @@ function showError(msg) {
   el.style.display = "block";
 }
 
-// ── Google Sheets append ─────────────────────────────────
+// ── Google Sheets append (via Apps Script web app) ───────
+// Apps Script web apps don’t support CORS for JSON POST (preflight fails). Using
+// no-cors + text/plain still delivers the body to doPost; the sheet updates but we
+// can’t read the response in the browser.
 async function appendToSheet({ name, email, phone, packType }) {
-  // If these are not configured, skip silently
-  if (!GOOGLE_SHEET_ID || !GOOGLE_API_KEY || !GOOGLE_SHEET_NAME) return;
+  if (!SHEET_WEBHOOK_URL || SHEET_WEBHOOK_URL.includes("PASTE_YOUR")) return;
 
-  const endpoint = `https://sheets.googleapis.com/v4/spreadsheets/${GOOGLE_SHEET_ID}/values/${encodeURIComponent(GOOGLE_SHEET_NAME)}!A:E:append?valueInputOption=USER_ENTERED&key=${GOOGLE_API_KEY}`;
+  const date = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
+  const payload = JSON.stringify({ name, email, phone, packType, date });
 
-  const now = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
-
-  const body = {
-    majorDimension: "ROWS",
-    values: [[name, email, phone, packType, now]]
-  };
-
-  const res = await fetch(endpoint, {
+  await fetch(SHEET_WEBHOOK_URL, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body)
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: payload
   });
-
-  if (!res.ok) {
-    console.error("Failed to append to Google Sheet", await res.text());
-    throw new Error("Sheet append failed");
-  }
 }
 
 function validateForm() {
@@ -881,22 +867,24 @@ async function submitForm() {
       console.error(sheetErr);
     }
 
-    // EmailJS — send confirmation to customer
+    // EmailJS — send confirmation to customer (include email + to_email so template matches)
     await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-      to_email:     email,
+      email,
+      to_email:      email,
       customer_name: name,
-      product_name: currentProduct.name,
-      amount:       "₹" + currentProduct.price,
-      phone:        phone,
-      // attachment works if your EmailJS template supports it
-      // screenshot_file: fileBase64
+      product_name:  currentProduct.name,
+      amount:        "₹" + currentProduct.price,
+      phone:         phone
     });
 
     showSuccess(email);
   } catch (err) {
-    // EmailJS not configured — fallback to Telegram
+    console.error("EmailJS error", err);
+    showError("Could not send email. In EmailJS, set template “To” to {{email}} or {{to_email}} and match variable names, then try again.");
+    document.getElementById("submitBtn").disabled = false;
+    document.getElementById("submitText").textContent = "Submit & Confirm Payment";
+    document.getElementById("spinner").classList.remove("show");
     fallbackTelegram(name, email, phone);
-    showSuccess(email);
   }
 }
 
