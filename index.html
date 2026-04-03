@@ -108,6 +108,37 @@ header {
   padding: 24px 22px 20px;
   position: relative;
 }
+
+/* Product 1 & 2: image in the top (navy) section only */
+.product-card.card-p1 .card-top {
+  background: var(--navy) url("https://github.com/virality-movies/product-payment/blob/main/images/p1.jpeg") center / cover no-repeat;
+}
+.product-card.card-p2 .card-top {
+  background: var(--navy) url("https://github.com/virality-movies/product-payment/blob/main/images/p2.jpeg") center / cover no-repeat;
+}
+.product-card.card-p3 .card-top {
+  background: var(--navy) url("https://github.com/virality-movies/product-payment/blob/main/images/p3.jpeg") center / cover no-repeat;
+}
+.product-card.card-p1 .card-top::before,
+.product-card.card-p2 .card-top::before,
+.product-card.card-p3 .card-top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(21, 30, 45, 0.45) 0%,
+    rgba(21, 30, 45, 0.78) 100%
+  );
+  pointer-events: none;
+}
+.product-card.card-p1 .card-top > *,
+.product-card.card-p2 .card-top > *,
+.product-card.card-p3 .card-top > * {
+  position: relative;
+  z-index: 1;
+}
+
 .card-icon {
   width: 44px; height: 44px;
   background: rgba(255,255,255,0.1);
@@ -197,6 +228,38 @@ header {
 .buy-btn:hover {
   background: var(--navy2);
   transform: scale(1.03);
+}
+
+.coming-soon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--border);
+  color: var(--muted);
+  cursor: not-allowed;
+  user-select: none;
+  white-space: nowrap;
+}
+.product-card.coming-soon .card-top::after {
+  content: "Coming soon";
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 5px 10px;
+  border-radius: 100px;
+  backdrop-filter: blur(6px);
 }
 
 /* ─── MODAL OVERLAY ─────────────────── */
@@ -546,7 +609,7 @@ footer {
 <footer>
   &copy; 2026 All Rights Reserved. &nbsp;|&nbsp;
   <!-- ✏️ Replace with your email -->
-  <a href="mailto:your@email.com" style="color:inherit;">your@email.com</a><br>
+  <a href="mailto:moviesfirst114@gmail.com" style="color:inherit;">moviesfirst114@gmail.com</a><br>
   Access provided to verified customers only. Videos are for personal use only.
 </footer>
 
@@ -669,7 +732,17 @@ const PRODUCTS = [
     name: "Premium Instagram Videos",
     desc: "Most Viral Instagram Videos Available Here",
     price: 499,
-    includes: ["Most Trending Instagram Videos", "Most Viral Instagram Videos", "Handpicked Videos"]
+    includes: ["Most Trending Instagram Videos", "Most Viral Instagram Videos", "Handpicked Videos"],
+    comingSoon: true
+  },
+  {
+    id: "p3",
+    icon: "🎬",
+    name: "Mega Combo Pack",
+    desc: "Full bundle— both libraries in one purchase at the best value.",
+    price: 999,
+    includes: ["Premium Instagram video set", "Desi, Son & Mom, Brother & Sister, Leaked Videos etc.", "Handpicked Videos"],
+    comingSoon: true
   }
 ];
 
@@ -690,7 +763,7 @@ const EMAILJS_TEMPLATE_ID = "template_lurl6ds";  // from EmailJS → Email Templ
 /* ── 3. YOUR TELEGRAM LINK (fallback if EmailJS not set up) ──
    Example: https://t.me/your_group_or_channel
 */
-const TELEGRAM_LINK = "https://t.me/your_group_or_channel";
+const TELEGRAM_LINK = "https://t.me/+wwokjsgEo6czYjY9";
 </script>
 
 <!-- ── LOGIC ── -->
@@ -703,7 +776,17 @@ const grid = document.getElementById("productGrid");
 
 PRODUCTS.forEach(p => {
   const card = document.createElement("div");
-  card.className = "product-card";
+  let cardClass = "product-card";
+  if (p.id === "p1") cardClass += " card-p1";
+  else if (p.id === "p2") cardClass += " card-p2";
+  else if (p.id === "p3") cardClass += " card-p3";
+  if (p.comingSoon) cardClass += " coming-soon";
+  card.className = cardClass;
+
+  const cta = p.comingSoon
+    ? `<span class="coming-soon-badge" aria-disabled="true">Coming soon</span>`
+    : `<button type="button" class="buy-btn" onclick="openModal('${p.id}')">Buy Access →</button>`;
+
   card.innerHTML = `
     <div class="card-top">
       <div class="card-icon">${p.icon}</div>
@@ -719,7 +802,7 @@ PRODUCTS.forEach(p => {
           <sup>₹</sup>${p.price}
           <small> one-time</small>
         </div>
-        <button class="buy-btn" onclick="openModal('${p.id}')">Buy Access →</button>
+        ${cta}
       </div>
     </div>
   `;
@@ -732,7 +815,7 @@ let selectedFile = null;
 
 function openModal(productId) {
   currentProduct = PRODUCTS.find(p => p.id === productId);
-  if (!currentProduct) return;
+  if (!currentProduct || currentProduct.comingSoon) return;
 
   // Populate pill
   document.getElementById("pillIcon").textContent = currentProduct.icon;
