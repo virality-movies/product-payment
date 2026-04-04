@@ -953,7 +953,7 @@ const PRODUCTS = [
     icon: "📦",
     name: "Astrologer Baba All Parts",
     desc: "Nashik Astrologer Baba All Parts Available Here",
-    price: 299,
+    price: 199,
     includes: ["All Parts of Astrologer Baba"]
   },
   {
@@ -1023,7 +1023,7 @@ PRODUCTS.forEach(p => {
   const cta = p.comingSoon
     ? `<span class="coming-soon-badge" aria-disabled="true">Coming soon</span>`
     : `<div class="card-cta">
-        <button type="button" class="buy-btn" onclick="openModal('${p.id}')">🔐 Get Instant Access — ₹${p.price}</button>
+        <button type="button" class="buy-btn" onclick="openModal('${p.id}')">🔐 Get Instant Access @ ₹${p.price}</button>
         <span class="cta-deadline">Price increases after ${PRICE_INCREASE_AFTER}</span>
         <span class="cta-slots">⚡ 11 slots remaining at this price</span>
       </div>`;
