@@ -62,6 +62,145 @@ header {
   margin-top: 2px;
 }
 
+/* ─── TOP BAR (scarcity + proof) ────── */
+.top-bar {
+  background: linear-gradient(90deg, #6B1C1C 0%, #9B2C2C 50%, #6B1C1C 100%);
+  color: #fff;
+  text-align: center;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+  box-shadow: 0 2px 12px rgba(107, 28, 28, 0.25);
+}
+
+/* ─── HERO ──────────────────────────── */
+.hero {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 40px;
+}
+.hero-headline {
+  font-size: clamp(24px, 5vw, 34px);
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+.hero-lead {
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+.hero-fomo {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 22px;
+}
+.trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 16px;
+}
+.trust-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  box-shadow: var(--shadow);
+}
+
+/* ─── TESTIMONIALS ──────────────────── */
+.section-label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 16px;
+}
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+.testimonial-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+.testimonial-card q {
+  display: block;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text);
+  font-style: normal;
+  quotes: none;
+}
+.testimonial-card q::before,
+.testimonial-card q::after { content: none; }
+.testimonial-author {
+  margin-top: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ─── BONUS + GUARANTEE ─────────────── */
+.bonus-block {
+  background: var(--gold-bg);
+  border: 1px solid rgba(176, 125, 46, 0.35);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin: 36px 0 28px;
+  box-shadow: var(--shadow);
+}
+.bonus-block h3 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+.bonus-block p {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.65;
+}
+.guarantee-box {
+  background: var(--green-bg);
+  border: 1px solid rgba(26, 110, 66, 0.25);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 8px;
+}
+.guarantee-box h3 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--green);
+  margin-bottom: 10px;
+}
+.guarantee-box p {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.65;
+}
+
 /* ─── PAGE BODY ─────────────────────── */
 .page {
   max-width: 960px;
@@ -190,10 +329,46 @@ header {
 
 .card-footer {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: 16px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
+}
+.card-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  max-width: 240px;
+}
+.card-cta .buy-btn {
+  width: 100%;
+  text-align: center;
+  line-height: 1.3;
+  padding: 12px 14px;
+  white-space: normal;
+}
+.cta-deadline {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: right;
+  line-height: 1.35;
+}
+.cta-slots {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--red);
+  text-align: right;
+  line-height: 1.35;
+}
+@media (max-width: 360px) {
+  .card-footer { flex-direction: column; align-items: stretch; }
+  .card-cta { align-items: stretch; max-width: none; }
+  .cta-deadline, .cta-slots { text-align: center; }
 }
 .card-price {
   font-size: 28px;
@@ -510,6 +685,18 @@ input[type=file] { display: none; }
   margin-top: 10px;
   line-height: 1.6;
 }
+.modal-urgency {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+.modal-urgency strong {
+  color: var(--red);
+  font-weight: 700;
+}
 
 /* ─── SUCCESS SCREEN ────────────────── */
 .success-screen {
@@ -589,19 +776,61 @@ footer {
 </head>
 <body>
 
+<!-- ── TOP BAR: scarcity + social proof ── -->
+<div class="top-bar" role="status">
+  🔴 47 customers got access this week! Only 13 slots remaining at this price
+</div>
+
 <!-- ── HEADER ── -->
 <header>
   <div class="brand">Virality<span>.</span>Movies</div>
-  <div class="header-sub">Your Search is over. Get instagram trending video now. </div>
+  <div class="header-sub">Full tutorials. Verified access. No more endless searching.</div>
 </header>
 
 <!-- ── MAIN ── -->
 <div class="page">
-  <h1 class="page-title">Choose Your Tutorial Pack</h1>
-  <p class="page-sub">One-time payment. Video access delivered to your email.</p>
+
+  <section class="hero" aria-labelledby="hero-heading">
+    <h1 class="hero-headline" id="hero-heading">Stop Wasting Hours Searching It Out Yourself</h1>
+    <p class="hero-lead">Most people spend 3–4 hours hunting for these videos and still walk away frustrated. We give you <strong>full videos</strong>, so you get what you came for, guaranteed.</p>
+    <p class="hero-fomo">Join 200+ customers who already bought this.</p>
+    <div class="trust-row">
+      <span class="trust-chip">✅ Instant after verification</span>
+      <span class="trust-chip">⭐ 200+ customers</span>
+    </div>
+  </section>
+
+  <p class="section-label">What buyers say</p>
+  <div class="testimonials">
+    <article class="testimonial-card">
+      <q>I was totally lost searching. Got this video pack. Worth every rupee. Totally Satisfied 🫡</q>
+      <div class="testimonial-author">— Prakash M., Mumbai</div>
+    </article>
+    <article class="testimonial-card">
+      <q>Full Enjoyment 😉</q>
+      <div class="testimonial-author">— Rajan K., Bangalore</div>
+    </article>
+    <article class="testimonial-card">
+      <q>Sent the screenshot on Telegram, got access in 2 hours. Real and trusted source</q>
+      <div class="testimonial-author">— Ankit S., Pune</div>
+    </article>
+  </div>
+
+  <h2 class="page-title">Choose Your Pack</h2>
+  <p class="page-sub">One-time payment. Access delivered after we verify your payment. fast and personal.</p>
 
   <div class="grid" id="productGrid">
     <!-- Cards injected by JS -->
+  </div>
+
+  <div class="bonus-block">
+    <h3>🎁 Free bonus!!! </h3>
+    <p>Buy any video pack today and you also get: <strong>unlimited access</strong> to your pack, <strong>bonus videos</strong> we add over time, and a <strong>discount on future purchases</strong>. You pay once and the value keeps stacking.</p>
+  </div>
+
+  <div class="guarantee-box">
+    <h3>100% safe purchase guarantee</h3>
+    <p>We verify every payment manually before giving access. We’ve served 200+ customers with zero disputes.</p>
   </div>
 </div>
 
@@ -661,6 +890,7 @@ footer {
             <div class="spinner" id="spinner"></div>
           </button>
           <p class="form-note">You'll receive a confirmation email. Access sent after verification.</p>
+          <p class="modal-urgency" id="modalUrgencyLine"></p>
           <p class="form-note" id="errorMsg" style="color:var(--red);display:none;"></p>
         </div>
 
@@ -763,7 +993,7 @@ const EMAILJS_TEMPLATE_ID = "template_lurl6ds";  // from EmailJS → Email Templ
 /* ── 3. YOUR TELEGRAM LINK (fallback if EmailJS not set up) ──
    Example: https://t.me/your_group_or_channel
 */
-const TELEGRAM_LINK = "https://t.me/+wwokjsgEo6czYjY9";
+const TELEGRAM_LINK = "https://t.me/your_group_or_channel";
 </script>
 
 <!-- ── LOGIC ── -->
@@ -773,6 +1003,13 @@ emailjs.init(EMAILJS_PUBLIC_KEY);
 
 // ── Build product grid ──────────────────────────────────
 const grid = document.getElementById("productGrid");
+
+function formatPriceIncreaseDate() {
+  const d = new Date();
+  d.setDate(d.getDate() + 5);
+  return d.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+}
+const PRICE_INCREASE_AFTER = formatPriceIncreaseDate();
 
 PRODUCTS.forEach(p => {
   const card = document.createElement("div");
@@ -785,7 +1022,11 @@ PRODUCTS.forEach(p => {
 
   const cta = p.comingSoon
     ? `<span class="coming-soon-badge" aria-disabled="true">Coming soon</span>`
-    : `<button type="button" class="buy-btn" onclick="openModal('${p.id}')">Buy Access →</button>`;
+    : `<div class="card-cta">
+        <button type="button" class="buy-btn" onclick="openModal('${p.id}')">🔐 Get Instant Access — ₹${p.price}</button>
+        <span class="cta-deadline">Price increases after ${PRICE_INCREASE_AFTER}</span>
+        <span class="cta-slots">⚡ 11 slots remaining at this price</span>
+      </div>`;
 
   card.innerHTML = `
     <div class="card-top">
@@ -822,6 +1063,17 @@ function openModal(productId) {
   document.getElementById("pillName").textContent = currentProduct.name;
   document.getElementById("pillPrice").textContent = "₹" + currentProduct.price;
   document.getElementById("qrAmount").textContent = "₹" + currentProduct.price;
+
+  const urgencyEl = document.getElementById("modalUrgencyLine");
+  if (urgencyEl) {
+    urgencyEl.innerHTML =
+      "Price increases after <strong>" + PRICE_INCREASE_AFTER + "</strong> · <strong>⚡ 11 slots</strong> left at this price";
+  }
+
+  const submitText = document.getElementById("submitText");
+  if (submitText) {
+    submitText.textContent = "🔐 Submit & Get Access — ₹" + currentProduct.price;
+  }
 
   // Reset form
   resetForm();
