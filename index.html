@@ -759,6 +759,44 @@ footer {
   border-top: 1px solid var(--border);
   line-height: 1.8;
 }
+.footer-telegram-wrap {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+.telegram-btn-footer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #229ED9;
+  color: #fff !important;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 12px;
+  transition: background 0.15s, transform 0.12s, box-shadow 0.15s;
+  box-shadow: 0 4px 16px rgba(34, 158, 217, 0.35);
+}
+.telegram-btn-footer:hover {
+  background: #1a8bc7;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(34, 158, 217, 0.4);
+  color: #fff;
+}
+.telegram-btn-footer svg {
+  flex-shrink: 0;
+}
+.footer-telegram-hint {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--light);
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.5;
+}
 
 /* ─── SPINNER ───────────────────────── */
 .spinner {
@@ -784,7 +822,7 @@ footer {
 <!-- ── HEADER ── -->
 <header>
   <div class="brand">Virality<span>.</span>Movies</div>
-  <div class="header-sub">Full tutorials. Verified access. No more endless searching.</div>
+  <div class="header-sub">Viral Videos. Verified access. No more endless searching.</div>
 </header>
 
 <!-- ── MAIN ── -->
@@ -840,6 +878,14 @@ footer {
   <!-- ✏️ Replace with your email -->
   <a href="mailto:moviesfirst114@gmail.com" style="color:inherit;">moviesfirst114@gmail.com</a><br>
   Access provided to verified customers only. Videos are for personal use only.
+
+  <div class="footer-telegram-wrap">
+    <a class="telegram-btn-footer" id="telegramFooterBtn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open Telegram invite">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.944 2.06C21.47 1.98 20.98 2.13 20.6 2.45L3.43 16.28c-.58.45-.28 1.38.45 1.38h5.2l2.08 6.38c.15.46.79.56 1.05.17l3.1-4.8 6.85 5.02c.42.31 1.02.08 1.12-.45l4.5-21.2c.12-.56-.4-1.06-.96-.92zM17.66 6.45l-10.8 10.1c-.2.19-.52.21-.75.05l-3.35-2.4a.5.5 0 01.3-.92l13.8-5.35c.25-.1.5.15.4.4z"/></svg>
+      Join on Telegram
+    </a>
+    <p class="footer-telegram-hint">Questions or payment screenshot? Tap above. same channel we use for access updates.</p>
+  </div>
 </footer>
 
 <!-- ── MODAL ── -->
@@ -969,7 +1015,7 @@ const PRODUCTS = [
     id: "p3",
     icon: "🎬",
     name: "Mega Combo Pack",
-    desc: "Full bundle— both libraries in one purchase at the best value.",
+    desc: "Full bundle: Mega purchase at the best value.",
     price: 999,
     includes: ["Premium Instagram video set", "Desi, Son & Mom, Brother & Sister, Leaked Videos etc.", "Handpicked Videos"],
     comingSoon: true
@@ -993,13 +1039,20 @@ const EMAILJS_TEMPLATE_ID = "template_lurl6ds";  // from EmailJS → Email Templ
 /* ── 3. YOUR TELEGRAM LINK (fallback if EmailJS not set up) ──
    Example: https://t.me/your_group_or_channel
 */
-const TELEGRAM_LINK = "https://t.me/your_group_or_channel";
+const TELEGRAM_LINK = "https://t.me/+wwokjsgEo6czYjY9";
 </script>
 
 <!-- ── LOGIC ── -->
 <script>
 // Init EmailJS
 emailjs.init(EMAILJS_PUBLIC_KEY);
+
+(function initFooterTelegramLink() {
+  const el = document.getElementById("telegramFooterBtn");
+  if (!el || !TELEGRAM_LINK) return;
+  const sep = TELEGRAM_LINK.includes("?") ? "&" : "?";
+  el.href = `${TELEGRAM_LINK}${sep}source=footer`;
+})();
 
 // ── Build product grid ──────────────────────────────────
 const grid = document.getElementById("productGrid");
