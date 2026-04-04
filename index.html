@@ -605,6 +605,13 @@ input[type=file] { display: none; }
 }
 .file-name.show { display: block; }
 
+.upload-hint {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
 /* QR side */
 .qr-side { text-align: center; }
 .qr-title {
@@ -929,6 +936,7 @@ footer {
             </label>
             <input type="file" id="ffile" accept="image/*,.pdf" onchange="handleFile(this)">
             <div class="file-name" id="fileName"></div>
+            <p class="upload-hint">Use screenshots under about 4–5&nbsp;MB. If your file is larger, compress or resize before uploading.</p>
           </div>
 
           <button class="submit-btn" id="submitBtn" onclick="submitForm()">
@@ -976,7 +984,7 @@ footer {
       <div class="success-icon">✓</div>
       <h3 class="success-title">Payment Submitted!</h3>
       <p class="success-body">
-        We received your payment screenshot. Your access will be sent after verification — usually within a few hours.
+        We received your payment screenshot. Your access will be sent after verification, usually within a few hours.
       </p>
       <div class="success-email-box">
         📧 Check your inbox at <span id="successEmail"></span>
@@ -1186,11 +1194,28 @@ function showError(msg) {
 // Apps Script web apps don’t support CORS for JSON POST (preflight fails). Using
 // no-cors + text/plain still delivers the body to doPost; the sheet updates but we
 // can’t read the response in the browser.
-async function appendToSheet({ name, email, phone, packType }) {
+async function appendToSheet({
+  name,
+  email,
+  phone,
+  packType,
+  receiptBase64,
+  receiptFileName,
+  receiptMimeType
+}) {
   if (!SHEET_WEBHOOK_URL || SHEET_WEBHOOK_URL.includes("PASTE_YOUR")) return;
 
   const date = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
-  const payload = JSON.stringify({ name, email, phone, packType, date });
+  const payload = JSON.stringify({
+    name,
+    email,
+    phone,
+    packType,
+    date,
+    receiptBase64: receiptBase64 || "",
+    receiptFileName: receiptFileName || "receipt",
+    receiptMimeType: receiptMimeType || "application/octet-stream"
+  });
 
   await fetch(SHEET_WEBHOOK_URL, {
     method: "POST",
@@ -1248,7 +1273,10 @@ async function submitForm() {
         name,
         email,
         phone,
-        packType: currentProduct ? currentProduct.name : "Unknown"
+        packType: currentProduct ? currentProduct.name : "Unknown",
+        receiptBase64: fileBase64,
+        receiptFileName: selectedFile ? selectedFile.name : "",
+        receiptMimeType: selectedFile ? selectedFile.type : ""
       });
     } catch (sheetErr) {
       // Log but don't block the flow for the user
